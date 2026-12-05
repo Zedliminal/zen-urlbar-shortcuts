@@ -1,0 +1,19 @@
+{
+  "id": "zen-urlbar-shortcuts",
+  "name": "Urlbar Shortcuts",
+  "description": "Icon-only website shortcuts around Zen's new-tab popup (top, bottom, left, right), with auto-fetched icons, custom images, export/import, and a second new-tab keypress that opens a real new tab.",
+  "author": "YOUR-GITHUB-USERNAME",
+  "homepage": "https://github.com/YOUR-GITHUB-USERNAME/zen-urlbar-shortcuts",
+  "version": "1.0.0",
+  "createdAt": "2026-12-04",
+  "updatedAt": "2026-12-04T12:00:00Z",
+  "fork": ["zen"],
+  "tags": ["Zen Browser", "New Tab", "Shortcuts", "URL bar"],
+  "scripts": {
+    "js/urlbar-shortcuts.uc.js": {
+      "name": "Urlbar Shortcuts",
+      "description": "Shortcut zones, settings cog and second-press new tab behavior for Zen's new-tab popup.",
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  }
+}
