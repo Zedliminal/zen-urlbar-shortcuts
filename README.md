@@ -43,7 +43,3 @@ Set these in `about:config` if needed.
 - Shortcuts are stored locally in your Zen profile. Use **Export** and **Import** to move them between devices.
 - The mod uses Zen's internal names, so a Zen update could break it. If that happens, disable the mod in Sine and Zen returns to normal.
 - If a site blocks icon download, a coloured letter tile is shown. Set a custom icon to replace it.
-
-## License
-
-MIT
