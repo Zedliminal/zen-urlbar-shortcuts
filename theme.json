@@ -4,9 +4,9 @@
   "description": "Icon-only website shortcuts around Zen's new-tab popup (top, bottom, left, right), with auto-fetched icons, custom images, export/import, and a second new-tab keypress that opens a real new tab.",
   "author": "Zedliminal",
   "homepage": "https://github.com/Zedliminal/zen-urlbar-shortcuts",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "createdAt": "2026-12-04",
-  "updatedAt": "2026-12-21T23:30:00Z",
+  "updatedAt": "2026-12-22T00:00:00Z",
   "fork": ["zen"],
   "tags": ["Zen Browser", "New Tab", "Shortcuts", "URL bar"],
   "scripts": {

@@ -891,11 +891,22 @@
     if (!ir || ir.width < 60 || ir.height < 20) {
       ir = { left: r.left, right: r.right, top: r.top, bottom: r.top + 48, height: 48 };
     }
-    // Floats on the top-left corner of the popup, clear of the magnifying glass and the side icons.
-    cog.style.left = Math.round(r.left - 8) + "px";
-    cog.style.top = Math.round(r.top - 15) + "px";
-    panel.style.left = Math.round(ir.right - 8) + "px";
-    panel.style.top = Math.round(ir.bottom + 6) + "px";
+    // The cog is centred exactly on the popup's top-left corner.
+    const cogLeft = Math.round(r.left - COG / 2);
+    const cogTop = Math.round(r.top - COG / 2);
+    cog.style.left = cogLeft + "px";
+    cog.style.top = cogTop + "px";
+    // The settings panel opens to the right of the cog, kept fully on screen.
+    let pl = cogLeft + COG + 8;
+    let pt = cogTop;
+    if (!panel.hidden) {
+      const pw = panel.offsetWidth;
+      const ph = panel.offsetHeight;
+      pl = Math.max(8, Math.min(pl, window.innerWidth - pw - 8));
+      pt = Math.max(8, Math.min(pt, window.innerHeight - ph - 8));
+    }
+    panel.style.left = Math.round(pl) + "px";
+    panel.style.top = Math.round(pt) + "px";
   }
 
   /* ====================================================================
@@ -1111,7 +1122,7 @@
 .zus-cog:hover{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent);}
 .zus-cog.zus-active{opacity:1;background:color-mix(in srgb,var(--zen-primary-color,#6aa9ff) 30%,transparent);}
 .zus-panel,.zus-menu{position:absolute;box-sizing:border-box;padding:10px;border-radius:14px;background:var(--arrowpanel-background,#1c1b22);color:var(--arrowpanel-color,#fbfbfe);border:1px solid var(--arrowpanel-border-color,rgba(255,255,255,.14));box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:auto;user-select:none;}
-.zus-panel{width:240px;transform:translateX(-100%);display:flex;flex-direction:column;gap:4px;}
+.zus-panel{width:240px;display:flex;flex-direction:column;gap:4px;}
 .zus-panel[hidden],.zus-menu[hidden]{display:none!important;}
 .zus-title{font-weight:600;padding:2px 8px 6px;opacity:.9;}
 .zus-row{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:8px;cursor:pointer;}
