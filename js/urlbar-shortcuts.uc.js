@@ -846,6 +846,29 @@
     el.style.maxHeight = maxH ? Math.round(maxH) + "px" : "";
   }
 
+  function sizeSide(el, maxH, availW) {
+    const ITEM = 44;
+    const SP = 8;
+    const n = el.children.length;
+    if (el.hidden || !n) {
+      el.style.width = "";
+      return;
+    }
+    const colsFor = (h) => {
+      const rows = Math.max(1, Math.floor((h + SP) / (ITEM + SP)));
+      return { rows, cols: Math.ceil(n / rows) };
+    };
+    let { cols } = colsFor(maxH);
+    const fit = Math.max(1, Math.floor((availW + SP) / (ITEM + SP)));
+    if (cols > fit) {
+      // Not enough room sideways: use more of the window height before adding columns.
+      const tall = colsFor(Math.max(maxH, window.innerHeight - 40));
+      cols = Math.max(tall.cols, 1);
+      el.style.maxHeight = Math.round(Math.max(maxH, window.innerHeight - 40)) + "px";
+    }
+    el.style.width = cols * ITEM + (cols - 1) * SP + "px";
+  }
+
   function layout() {
     if (!state.shown) return;
     const r = panelRect();
@@ -858,13 +881,18 @@
     put(zoneEls.bottom, cx, r.bottom + GAP, "-50%", "0", maxW, null);
     put(zoneEls.left, r.left - GAP, cy, "-100%", "-50%", null, maxH);
     put(zoneEls.right, r.right + GAP, cy, "0", "-50%", null, maxH);
+    // Side zones: size them explicitly so extra columns always grow AWAY from the urlbar
+    // (left zone: towards the left, right zone: towards the right), never over it.
+    sizeSide(zoneEls.left, maxH, r.left - GAP - 8);
+    sizeSide(zoneEls.right, maxH, window.innerWidth - (r.right + GAP) - 8);
 
     const ic = document.getElementById("urlbar-input-container");
     let ir = ic ? ic.getBoundingClientRect() : null;
     if (!ir || ir.width < 60 || ir.height < 20) {
       ir = { left: r.left, right: r.right, top: r.top, bottom: r.top + 48, height: 48 };
     }
-    cog.style.left = Math.round(ir.right - COG - 14) + "px";
+    // Left end of the search row, in the space reserved by the padding rule in the CSS.
+    cog.style.left = Math.round(ir.left + 8) + "px";
     cog.style.top = Math.round(ir.top + (ir.height - COG) / 2) + "px";
     panel.style.left = Math.round(ir.right - 8) + "px";
     panel.style.top = Math.round(ir.bottom + 6) + "px";
@@ -1071,7 +1099,9 @@
 .zus-root[hidden]{display:none!important;}
 @keyframes zus-fade{from{opacity:0}to{opacity:1}}
 .zus-zone{position:absolute;display:flex;gap:8px;align-items:center;justify-content:center;width:max-content;pointer-events:none;}
-.zus-zone[data-zone="left"],.zus-zone[data-zone="right"]{flex-direction:column;flex-wrap:wrap;}
+.zus-zone[data-zone="left"],.zus-zone[data-zone="right"]{flex-direction:column;flex-wrap:wrap;align-content:flex-start;}
+.zus-zone[data-zone="left"]{direction:rtl;}
+:root[zus-open] #urlbar-input-container{padding-inline-start:44px!important;}
 .zus-zone[data-zone="top"],.zus-zone[data-zone="bottom"]{flex-direction:row;flex-wrap:wrap;}
 .zus-zone[hidden]{display:none!important;}
 .zus-item,.zus-add{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--arrowpanel-border-color,rgba(255,255,255,.14));border-radius:14px;background:color-mix(in srgb,var(--arrowpanel-background,#1c1b22) 92%,transparent);color:inherit;cursor:pointer;pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:transform .12s ease,border-color .12s ease;user-select:none;}
